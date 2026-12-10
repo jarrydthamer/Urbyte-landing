@@ -123,8 +123,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 
 /* TICKER */
 .ticker{background:rgba(46,168,255,0.04);border-top:1px solid rgba(46,168,255,0.1);border-bottom:1px solid rgba(46,168,255,0.1);overflow:hidden;padding:14px 0}
-.ticker-inner{display:flex;gap:60px;animation:tick 24s linear infinite;white-space:nowrap}
-@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-inner{display:flex;width:max-content;gap:60px;padding-inline-end:60px;animation:tick 100s linear infinite;white-space:nowrap}
+.ticker:hover .ticker-inner{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-inner{animation:none}}
 .tick-item{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(46,168,255,0.7);display:flex;align-items:center;gap:10px;flex-shrink:0}
 .tick-item span{color:rgba(255,255,255,0.25)}
 
