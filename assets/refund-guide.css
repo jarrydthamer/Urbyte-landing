@@ -23,7 +23,7 @@ body::before {
   z-index: -1;
   inset: 5rem 0 auto;
   height: clamp(19rem, 52vw, 42rem);
-  background: url("/assets/urbyte-official.webp") center 42% / min(92vw, 72rem) auto no-repeat;
+  background: url("/assets/urbyte-shield.webp") center 42% / min(60vw, 18rem) auto no-repeat;
   opacity: .11;
   pointer-events: none;
 }
