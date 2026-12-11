@@ -546,7 +546,7 @@
     <div class="insight-cta-box">
       <div class="dash-section-title" style="justify-content:center;">Get Early Access</div>
       <h2 style="font-size:32px;font-weight:900;letter-spacing:-2px;margin-bottom:12px;">Request a Demo</h2>
-      <p style="font-size:13px;color:rgba(255,255,255,0.3);line-height:1.8;">Urbyte Insight is currently in closed beta with select Australian telco partners. Submit your details and we'll be in touch.</p>
+      <p style="font-size:13px;color:rgba(255,255,255,0.3);line-height:1.8;">Urbyte Insight is currently in closed beta with select Australian telco partners. Enter your details to open a prefilled email to tech@urbyte.com.au.</p>
       <form class="insight-form" onsubmit="submitInsightLead(event)">
         <div class="if-row">
           <input class="u-input" type="text" id="iCompany" placeholder="Company Name" required/>
@@ -562,9 +562,9 @@
           <option>TPG</option><option>Other</option>
         </select>
         <textarea class="give-msg" id="iMessage" placeholder="Tell us a bit about what you're looking to solve..."></textarea>
-        <button type="submit" class="give-submit" style="background:linear-gradient(135deg,#5B00FF,#8B5CF6);">Submit Demo Request →</button>
+        <button type="submit" class="give-submit" style="background:linear-gradient(135deg,#5B00FF,#8B5CF6);">Open demo request email</button>
       </form>
-      <div id="insightSuccess" class="success-msg">✓ Request received. We'll be in touch within 48 hours.</div>
+      <p><a href="mailto:tech@urbyte.com.au">Email tech@urbyte.com.au directly</a></p>
     </div>
   </div>
 
@@ -751,10 +751,22 @@
   // ─── INSIGHT LEAD ───
   function submitInsightLead(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('button');
-    btn.textContent = '✓ Request Submitted';
-    btn.disabled = true;
-    document.getElementById('insightSuccess').style.display = 'block';
+    const fields = [
+      ['Company', 'iCompany'],
+      ['Name', 'iName'],
+      ['Business email', 'iEmail'],
+      ['Role', 'iRole'],
+      ['Carrier', 'iTelco'],
+      ['Message', 'iMessage'],
+    ];
+    const body = fields
+      .map(([label, id]) => [label, document.getElementById(id).value.trim()])
+      .filter(([, value]) => value)
+      .map(([label, value]) => label + ': ' + value)
+      .join('\r\n');
+    window.location.href = 'mailto:tech@urbyte.com.au?subject='
+      + encodeURIComponent('Urbyte Insight demo request')
+      + '&body=' + encodeURIComponent(body);
   }
 
   init();
