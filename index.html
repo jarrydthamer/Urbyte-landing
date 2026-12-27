@@ -514,6 +514,22 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </style>
   <link rel="icon" href="/favicon.ico?v=urbyte-wordmark">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=urbyte-wordmark">
+<style>
+.site-menu{position:relative;margin-left:auto;color:white;font-size:14px}
+.site-menu summary{cursor:pointer;padding:14px 8px}
+.site-menu div{position:absolute;right:0;top:100%;width:205px;background:#071323;border:1px solid #29435a;box-shadow:0 16px 36px #0006}
+.site-menu a{display:block;padding:14px 18px;color:white;text-decoration:none}
+.site-menu a:is(:hover,:focus){background:#153452}
+#overview{scroll-margin-top:72px;background:#091625;color:white;padding:clamp(42px,6vw,92px) 6%;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center}
+#overview p{font-size:16px;line-height:1.65;color:#c5d5e5;margin:16px 0}
+#overview a{color:#66ccff}
+#overview figure{margin:0;border-left:2px solid #2ea8ff;padding-left:24px}
+#overview strong{display:block;font-size:clamp(32px,4vw,60px);margin:12px 0}
+#overview .usage{height:12px;background:linear-gradient(to right,#a7bbcf 30%,#2ea8ff 30%)}
+@media(min-width:1101px){.site-menu{margin-right:20px}.site-menu .compact{display:none}}
+@media(max-width:1100px){nav .nav-right{display:none}.site-menu div{max-height:75vh;overflow:auto}}
+@media(max-width:720px){#overview{grid-template-columns:1fr}.nav-left .nav-pill{display:none}}
+</style>
 </head>
 <body>
 
@@ -523,6 +539,20 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <img src="/assets/urbyte-official.webp" alt="Urbyte" width="548" height="156" style="width:auto!important;height:36px!important;object-fit:contain;vertical-align:middle;" />
     <span class="nav-pill">Enterprise</span>
   </a>
+  <details class="site-menu">
+    <summary>Menu</summary>
+    <div>
+      <a href="#overview">Overview</a>
+      <a href="#evidence-previews">Evidence previews</a>
+      <a href="#proof">Technical evidence</a>
+      <a class="compact" href="/telco">Telco &amp; MVNO</a>
+      <a class="compact" href="#how">How It Works</a>
+      <a class="compact" href="#calculator">Waste Estimator</a>
+      <a class="compact" href="#legal-footer">Compliance</a>
+      <a class="compact" href="https://keelo.au/">KƎƎLO™</a>
+      <a class="compact" href="#contact">Request Audit</a>
+    </div>
+  </details>
   <div class="nav-right">
     <a href="/telco">Telco &amp; MVNO</a>
     <a href="#how">How It Works</a>
@@ -578,6 +608,22 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <span class="tick-item">ZERO UNAUTHORISED EFFECTIVE EXECUTIONS <span>·</span></span>
 </div></div>
 <!-- INDEPENDENT COVERAGE AND PUBLIC RECORD -->
+<section id="overview" aria-labelledby="overview-title" tabindex="-1">
+  <div>
+    <div class="sec-tag">Urbyte overview</div>
+    <h2 class="sec-h" id="overview-title">Which services are worth reviewing?</h2>
+    <p>Urbyte independently compares what your organisation pays for with what it uses. Each finding links back to the service, billing period and usage records. Missing usage stays unverified.</p>
+    <p>Your team can see where to review a plan and where to keep spare capacity for peak demand.</p>
+    <a href="#evidence-previews">View example records →</a>
+  </div>
+  <figure>
+    <figcaption>Example · One mobile service over one month</figcaption>
+    <strong>70 GB unused</strong>
+    <div class="usage" aria-hidden="true"></div>
+    <p>30 GB used out of 100 GB included</p>
+    <p>Would a smaller plan cover peak use and cost less under your contract? That’s the question to check before counting any savings.</p>
+  </figure>
+</section>
 <section class="public-record-bar" id="public-record" aria-labelledby="public-record-heading">
   <div class="public-record-inner">
     <h2 class="public-record-eyebrow" id="public-record-heading">INDEPENDENT COVERAGE &amp; PUBLIC RECORD</h2>
@@ -822,6 +868,20 @@ cells.forEach(c => {
   c.style.transform = 'translateY(8px)';
   obs.observe(c);
 });
+</script>
+<script>
+{
+  const menu = document.querySelector('.site-menu');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (menu.open && event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+}
 </script>
 </body>
 </html>
